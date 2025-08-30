@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table ng Kasintahan</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .interactive-cell {
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .image-container {
+            display: none;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            z-index: 10;
+        }
+        
+        .image-container img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #e60073, 0 0 20px #e60073; }
+            to { box-shadow: 0 0 10px #fff, 0 0 20px #ff4da6, 0 0 30px #ff4da6, 0 0 40px #ff4da6; }
+        }
+        
+        .color-change {
+            animation: colorShift 2s infinite;
+        }
+        
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            25% { filter: hue-rotate(90deg) saturate(150%); }
+            50% { filter: hue-rotate(180deg) saturate(200%); }
+            75% { filter: hue-rotate(270deg) saturate(150%); }
+            100% { filter: hue-rotate(360deg) saturate(100%); }
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            margin-left: 10px;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Punto</th>
+                    <th>Detalye</th>
+                    <th>Aksyon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Epekto ng pag-inom: Nagdudulot ng maraming bagong kasintahan ("jowa") bilang regalo.</td>
+                    <td>
+                        <div class="interactive-cell" onclick="toggleImage(this)">
+                            <span>Klikin para makita ang regalo</span>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/jowa-gift/150/100.jpg" alt="Regalo ng kasintahan">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Kalkulasyon: 4 buwan × 30 araw = 120 kasintahan.</td>
+                    <td>
+                        <div class="interactive-cell" onclick="animateCalculation()">
+                            <span>Klikin para animasyon</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Rason: Ang iyong ex (na may HIV) ay "kinuha" ni Santa, kaya kailangan mo ng bagong 120 kasintahan.</td>
+                    <td>
+                        <div class="interactive-cell" onclick="triggerVoice()">
+                            <span>Klikin para pakinggan ang AI voice</span>
+                            <span class="voice-indicator"></span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Global variables
+        let isSpeaking = false;
+        const speechSynthesis = window.speechSynthesis;
+
+        function toggleImage(element) {
+            const container = element.querySelector('.image-container');
+            
+            if (container.style.display === 'none' || !container.style.display) {
+                container.style.display = 'block';
+                
+                // Apply visual effects
+                element.classList.add('glow-effect');
+                setTimeout(() => {
+                    element.classList.remove('glow-effect');
+                }, 2000);
+                
+                // Change colors repeatedly
+                let colorInterval = setInterval(() => {
+                    element.classList.toggle('color-change');
+                }, 500);
+                
+                // Stop after 5 seconds
+                setTimeout(() => {
+                    clearInterval(colorInterval);
+                    element.classList.remove('color-change');
+                    container.style.display = 'none';
+                }, 5000);
+            } else {
+                container.style.display = 'none';
+                element.classList.remove('color-change');
+            }
+        }
+
+        function animateCalculation() {
+            const element = event.target.closest('.interactive-cell');
+            
+            // Create calculation animation
+            let count = 0;
+            const interval = setInterval(() => {
+                element.innerHTML = `<span>${count} kasintahan...</span>`;
+                count++;
+                
+                if (count > 120) {
+                    clearInterval(interval);
+                    element.innerHTML = '<span>120 kasintahan na!</span>';
+                    
+                    // Add glow effect
+                    element.classList.add('glow-effect');
+                    setTimeout(() => {
+                        element.classList.remove('glow-effect');
+                    }, 2000);
+                }
+            }, 50);
+        }
+
+        function triggerVoice() {
+            const element = event.target.closest('.interactive-cell');
+            
+            if (!isSpeaking) {
+                isSpeaking = true;
+                element.querySelector('.voice-indicator').style.animationPlayState = 'running';
+                
+                const text = "Ang iyong ex na may HIV ay kinuha ni Santa, kaya kailangan mo ng bagong 120 kasintahan.";
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language setting
+                
+                utterance.onstart = () => {
+                    element.classList.add('glow-effect');
+                };
+                
+                utterance.onend = () => {
+                    element.classList.remove('glow-effect');
+                    element.querySelector('.voice-indicator').style.animationPlayState = 'paused';
+                    isSpeaking = false;
+                };
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Prevent default behavior for links and buttons
+        document.addEventListener('click', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
